@@ -1,0 +1,28 @@
+.field {
+  width: 100%;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-muted-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  padding: 12px 14px;
+  outline: none;
+  /* Compensate the 1px -> 2px border change on focus so nothing shifts. */
+  transition: border-color 120ms ease;
+}
+
+.field::placeholder {
+  color: var(--color-disable);
+}
+
+.field:focus {
+  border-width: 2px;
+  border-color: var(--color-accent);
+  padding: 11px 13px;
+}
+
+.field::selection {
+  background: var(--color-accent);
+  color: var(--color-white);
+}

@@ -1,0 +1,77 @@
+.scroll {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--color-background);
+}
+
+/*
+ * Centers the column vertically when it fits, otherwise top-aligns it with a
+ * 32px gutter (reproducing the Qt `y: max(spacingHuge, (h - ih) / 2)` rule).
+ */
+.center {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-huge) var(--spacing-large);
+}
+
+.column {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-tight);
+}
+
+/*
+ * Surface card holding the whole login UI. The Server URL field lives directly
+ * here, while the credentials sit in a nested <form> (see .credentials) so a
+ * password manager never targets the URL field as the username.
+ */
+.card {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-muted-bg);
+  padding: var(--spacing-large);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.credentials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  text-align: center;
+}
+
+.spacer {
+  height: var(--spacing-tight);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-error);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  text-align: center;
+  word-break: break-word;
+}

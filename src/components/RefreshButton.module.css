@@ -1,0 +1,41 @@
+.button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 150ms ease,
+    opacity 200ms ease;
+}
+
+.button:hover {
+  background: var(--color-accent-hover-light);
+}
+
+.button:active {
+  background: var(--color-accent-down-20);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.spinning {
+  animation: spin 900ms linear infinite;
+}
+
+/* Local keyframes — CSS Modules scopes the animation name, so it must live in
+   this module rather than referencing a global @keyframes. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
