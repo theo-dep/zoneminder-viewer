@@ -1,0 +1,6 @@
+.label {
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+}

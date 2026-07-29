@@ -1,0 +1,200 @@
+/* ==========================================================================
+   ZoneMinder Viewer — global styles
+   ========================================================================== */
+
+:root {
+  /* Colors - Base */
+  --color-background: #2c3035;
+  --color-surface: #232830;
+  --color-surface-alt: #292e38;
+  --color-surface-hover: #323840;
+  --color-text: #e3e5e8;
+  --color-white: #ffffff;
+  --color-muted: #8fa3ae;
+  --color-line: #c5cdd2;
+  --color-accent: #5d8a9e;
+  --color-accent-hover: #6fa0b5;
+  --color-disable: #757575;
+
+  /* Derived accent shades */
+  --color-accent-down: #517889;
+  --color-accent-down-20: #4e7384;
+  --color-accent-hover-light: #7ab0c7;
+
+  /* Colors - Alert */
+  --color-rose: #c98e93;
+  --color-rose-down: #b57a7f;
+
+  /* Colors - Semantic */
+  --color-error: #c0392b;
+  --color-success: #27ae60;
+  --color-warning: #ffc107;
+  --color-info: #17a2b8;
+
+  /* Alpha tints */
+  --color-muted-bg: rgba(93, 163, 174, 0.15);
+  --color-overlay: rgba(0, 0, 0, 0.45);
+
+  /* Typography */
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-serif: 'Lora Variable', serif;
+  --font-size-small: 12px;
+  --font-size-body: 14px;
+  --font-size-medium: 16px;
+  --font-size-large: 22px;
+  --font-size-title: 28px;
+
+  /* Layout */
+  --radius-small: 6px;
+  --radius: 10px;
+  --radius-large: 16px;
+  --spacing-tight: 6px;
+  --spacing: 12px;
+  --spacing-large: 20px;
+  --spacing-huge: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Remove the default browser focus outline and provide a themed one only for
+   keyboard users. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* Buttons inherit the app font by default */
+button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* StackView-equivalent view transitions (see Qt AppStackView.qml) */
+@keyframes pushEnter {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pushExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes popEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes popExit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+/* ==========================================================================
+   Scrollbars (webkit) — keep them consistent with the dark theme
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-hover) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-surface-hover);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3c434d;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
